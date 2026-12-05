@@ -6,7 +6,7 @@
   "outputDirectory": "out/site",
   "headers": [
     {
-      "source": "/(canvaskit|taffy|fonts)/(.*)",
+      "source": "/(canvaskit|fonts)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     }
   ]

@@ -22,7 +22,8 @@ const root = document.getElementById("root")!;
 Promise.all([
   // Relative URLs throughout, so a site from `artboards build` works under any path.
   CanvasKitInit({ locateFile: (file) => `canvaskit/${file}` }),
-  initTaffy("taffy/taffy_wasm_bg.wasm"),
+  // Shipped next to client.js: it must match the wasm-bindgen glue bundled into it.
+  initTaffy("taffy_wasm_bg.wasm"),
 ]).then(
   ([ck]) => {
     const engine = createBrowserEngine(ck);

@@ -4,6 +4,9 @@
 //   artboards.d.ts  the declarations `artboards lint` type-checks designs against
 //   docs.md         what `artboards docs` prints
 // Node cannot run TypeScript from node_modules, so the CLI must ship as JavaScript.
+//
+// client.js inlines Taffy's wasm-bindgen glue, which only works with the .wasm
+// built alongside it, so the viewer ships its own copy of that .wasm too.
 
 import { chmodSync, copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -45,6 +48,7 @@ export async function buildAll({ dev = false } = {}) {
   ]);
   chmodSync(join(dist, "cli.js"), 0o755);
   for (const file of ["index.html", "style.css"]) copyFileSync(join(root, "src/viewer", file), join(dist, "viewer", file));
+  copyFileSync(fileURLToPath(new URL("./taffy_wasm_bg.wasm", import.meta.resolve("taffy-layout/wasm"))), join(dist, "viewer/taffy_wasm_bg.wasm"));
 
   const dts = generateDts();
   writeFileSync(join(dist, "artboards.d.ts"), dts);

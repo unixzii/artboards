@@ -11,7 +11,7 @@ import { bundleDesign } from "./bundler.ts";
 import { addComment, commentsPath, readComments, updateComment } from "./comments-store.ts";
 import { distFile } from "./dist.ts";
 import { fontDir } from "./fonts.ts";
-import { canvasKitDir, taffyWasmPath } from "./skia.ts";
+import { canvasKitDir } from "./skia.ts";
 import { typecheck } from "./typecheck.ts";
 
 
@@ -68,7 +68,13 @@ export async function startDevServer({ file, port, host }: DevServerOptions): Pr
   file = resolve(file);
   const relFile = relative(process.cwd(), file);
   // The viewer is built ahead of time into dist/viewer/; fail at startup if it is missing.
-  const viewer = { "/": distFile("viewer/index.html"), "/style.css": distFile("viewer/style.css"), "/client.js": distFile("viewer/client.js") };
+  // The .wasm belongs to client.js, so it is no-store like it rather than immutable.
+  const viewer = {
+    "/": distFile("viewer/index.html"),
+    "/style.css": distFile("viewer/style.css"),
+    "/client.js": distFile("viewer/client.js"),
+    "/taffy_wasm_bg.wasm": distFile("viewer/taffy_wasm_bg.wasm"),
+  };
 
   const streams = new Set<ServerResponse>();
   const broadcast = (event: string, payload: unknown) => {
@@ -186,7 +192,6 @@ export async function startDevServer({ file, port, host }: DevServerOptions): Pr
         }
         let m = /^\/canvaskit\/(canvaskit\.(?:js|wasm))$/.exec(path);
         if (m) return sendFile(res, join(canvasKitDir, m[1]), true);
-        if (path === "/taffy/taffy_wasm_bg.wasm") return sendFile(res, taffyWasmPath, true);
         m = /^\/fonts\/([a-z0-9-]+)\/([a-z0-9-]+\.woff2)$/.exec(path);
         const dir = m && fontDir(m[1]);
         if (m && dir) return sendFile(res, join(dir, m[2]), true);

@@ -14,7 +14,7 @@ import { readComments } from "./comments-store.ts";
 import { distFile } from "./dist.ts";
 import { fontDir, usedFontFiles } from "./fonts.ts";
 import { buildFrame, loadFrames } from "./pipeline.ts";
-import { canvasKitDir, taffyWasmPath } from "./skia.ts";
+import { canvasKitDir } from "./skia.ts";
 import { typecheck } from "./typecheck.ts";
 
 export class OutDirError extends Error {}
@@ -51,7 +51,7 @@ export async function buildSite(file: string, outDir: string): Promise<Site | { 
     ["style.css", distFile("viewer/style.css")],
     ["canvaskit/canvaskit.js", join(canvasKitDir, "canvaskit.js")],
     ["canvaskit/canvaskit.wasm", join(canvasKitDir, "canvaskit.wasm")],
-    ["taffy/taffy_wasm_bg.wasm", taffyWasmPath],
+    ["taffy_wasm_bg.wasm", distFile("viewer/taffy_wasm_bg.wasm")],
   ]);
   for (const url of fontFiles) {
     const [, pack, name] = url.split("/").slice(1);

@@ -23,8 +23,8 @@ export interface NodeEngine extends RenderEngine {
 /** Directory with canvaskit.js / canvaskit.wasm, also served to the viewer. */
 export const canvasKitDir = dirname(require.resolve("canvaskit-wasm"));
 
-/** Path to taffy_wasm_bg.wasm, also served to the viewer. */
-export const taffyWasmPath = fileURLToPath(new URL("./taffy_wasm_bg.wasm", import.meta.resolve("taffy-layout/wasm")));
+/** Path to taffy_wasm_bg.wasm for the CLI. The viewer serves its own copy from dist/viewer/. */
+const taffyWasmPath = fileURLToPath(new URL("./taffy_wasm_bg.wasm", import.meta.resolve("taffy-layout/wasm")));
 
 let engine: Promise<NodeEngine> | undefined;
 
